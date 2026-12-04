@@ -92,7 +92,7 @@ button{font:inherit;color:inherit}
 section.block{padding-block:56px 64px;border-top:1px solid var(--stone-2)}
 .sec-head{margin-bottom:28px;align-items:end}
 .about{align-items:start}
-.about .ph{grid-column:1 / span 4;margin:0;display:grid;grid-template-columns:3fr 2fr;gap:12px;align-items:end}
+.about .ph{grid-column:1 / span 4;margin:0;max-width:420px}
 .about .ph img{width:100%;height:auto;display:block;background:var(--stone-2)}
 .about .tx{grid-column:6 / span 7;display:grid;gap:14px;align-content:start;max-width:62ch}
 .about .tx p{margin:0}
@@ -505,7 +505,7 @@ function initHome(){
     const c=d.coverSrc?{src:d.coverSrc}:d.items[coverOf(s.k)];
     li.innerHTML=`<a href="#${s.k}"><span class="cov"><img src="${c.src}" alt="${s.title} : ${s.sub.split(',')[0].toLowerCase()}, photo de Matis Rodrigues" loading="lazy" style="object-position:${s.pos||'50% 50%'}"></span><span class="m mono"><span>${dateSpan(d)}</span><span>${d.count} images</span></span><span class="t">${s.title}</span><span class="s">${s.sub.split(',')[0]}</span></a>`;
     ul.appendChild(li);});
-  document.getElementById('me').innerHTML=(DATA.me||[]).map((m,i)=>`<img src="${m.src}" width="${m.w}" height="${m.h}" loading="lazy" alt="${i?'Matis Rodrigues, photographe, assis dans un parc':'Matis Rodrigues, photographe à Tours, portrait'}">`).join('');
+  document.getElementById('me').innerHTML=(DATA.me||[]).map((m,i)=>`<img src="${m.src}" width="${m.w}" height="${m.h}" loading="lazy" alt="${i?'Matis Rodrigues, photographe à Tours, en extérieur':'Matis Rodrigues, photographe à Tours, avec son appareil photo Sony'}">`).join('');
   // publications
   document.getElementById('pubs').innerHTML=PUBS.map(p=>{const it=DATA.series[p.k].items;const th=it.find(i=>i.src===p.cov)||it.find(i=>i.ig&&i.ig.code===p.code)||it[0];
     return `<li><a href="${igUrl(p.code)}" target="_blank" rel="noopener"><span class="th"><img src="${th.src}" alt="${p.what}, photo de Matis Rodrigues publiée sur Instagram" loading="lazy"></span><span class="mono d">${new Date(p.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'})} · ${p.n} images</span><span class="w">${p.what} ↗</span></a></li>`;}).join('');
