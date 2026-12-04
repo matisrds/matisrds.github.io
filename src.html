@@ -54,7 +54,7 @@ button{font:inherit;color:inherit}
 /* ---------- héros : la pellicule du match ---------- */
 .hero{background:var(--booth);color:var(--booth-ink);padding-block:22px 26px}
 .hero-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-bottom:16px}
-.hero-top h1{font:800 clamp(30px,3.4vw,46px)/1 var(--f-display);text-transform:uppercase;margin:0}
+.hero-top h2{font:800 clamp(30px,3.4vw,46px)/1 var(--f-display);text-transform:uppercase;margin:0}
 .hero-top .mono{color:#a9a8a2}
 .reel{position:relative;overflow:hidden;height:min(64vh,620px);touch-action:pan-y}
 .track{display:flex;gap:10px;height:100%;will-change:transform;transition:transform .9s cubic-bezier(.6,0,.25,1)}
@@ -83,6 +83,7 @@ button{font:inherit;color:inherit}
 
 /* intro sous la pellicule */
 .intro{padding-block:44px 52px}
+.intro h1{grid-column:1 / -1;margin:0 0 14px;font:800 clamp(34px,5vw,72px)/.92 var(--f-display);text-transform:uppercase;text-wrap:balance}
 .intro p{grid-column:1 / span 7;margin:0;font:500 clamp(22px,2.3vw,32px)/1.25 var(--f-body);letter-spacing:-.01em;text-wrap:balance}
 .intro .acts{grid-column:9 / span 4;display:flex;gap:10px;align-items:end;justify-content:flex-end;flex-wrap:wrap}
 @media (max-width:900px){.intro p,.intro .acts{grid-column:1 / -1;justify-content:flex-start}}
@@ -90,6 +91,13 @@ button{font:inherit;color:inherit}
 /* ---------- sections ---------- */
 section.block{padding-block:56px 64px;border-top:1px solid var(--stone-2)}
 .sec-head{margin-bottom:28px;align-items:end}
+.about{align-items:start}
+.about .ph{grid-column:1 / span 4;margin:0;display:grid;grid-template-columns:3fr 2fr;gap:12px;align-items:end}
+.about .ph img{width:100%;height:auto;display:block;background:var(--stone-2)}
+.about .tx{grid-column:6 / span 7;display:grid;gap:14px;align-content:start;max-width:62ch}
+.about .tx p{margin:0}
+.about .tx h3{margin:0;font:700 24px/1.05 var(--f-display);text-transform:uppercase}
+@media (max-width:900px){.about .ph,.about .tx{grid-column:1 / -1}}
 .sec-head h2{grid-column:1 / span 6;font:800 clamp(36px,4.6vw,64px)/.92 var(--f-display);text-transform:uppercase;margin:0}
 .sec-head p{grid-column:8 / span 5;margin:0;color:var(--ink-2);max-width:46ch}
 @media (max-width:820px){.sec-head h2,.sec-head p{grid-column:1 / -1}}
@@ -185,6 +193,25 @@ section.block{padding-block:56px 64px;border-top:1px solid var(--stone-2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{font-size:14px;color:var(--ink);border:1px solid var(--field);padding:6px 10px;border-radius:2px;cursor:pointer;display:flex;gap:6px;align-items:center;white-space:nowrap}
 .chips input{accent-color:var(--ink)}
+.flabel{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.field textarea{font:inherit;background:var(--stone);border:1px solid var(--field);border-radius:2px;padding:9px 10px;color:var(--ink);width:100%;min-width:0;resize:vertical}
+.field textarea::placeholder{color:#8d8c86}
+.field input:focus-visible,.field textarea:focus-visible,.chips label:has(input:focus-visible){outline:2px solid var(--tungsten);outline-offset:1px}
+.field.err input{border-color:#b3261e}
+.chips label:has(input:checked){background:var(--ink);color:var(--stone);border-color:var(--ink)}
+.chips label{position:relative}
+.chips input[type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.send{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn.big{font-size:13px;padding:14px 20px}
+.c-form p.status{margin:0;color:var(--ink);font-family:var(--f-mono);font-size:12.5px;min-height:1.2em}
+.proof{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.proof li{padding:12px 12px 0 0;display:grid;gap:4px;min-width:0}
+.proof li + li{padding-left:12px;border-left:1px solid var(--stone-2)}
+.proof b{font:800 clamp(26px,2.6vw,38px)/.95 var(--f-display);text-transform:uppercase}
+.proof span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.strip a{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--stone-2)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
 .msg{background:var(--booth);color:var(--booth-ink);padding:16px;border-radius:2px;white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;line-height:1.6;margin:0;min-height:140px;overflow-wrap:anywhere}
 .msg .ph{color:#8d8c86}
 .copied{font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
@@ -218,6 +245,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
     <a class="brand" href="#accueil"><b>Matis Rodrigues</b><span class="label">Photographe · sport, spectacle, reportage · Tours</span></a>
     <nav class="nav" aria-label="Navigation">
       <a href="#series" data-nav="series">Séries</a>
+      <a href="#apropos" data-nav="apropos" class="hide-s">À propos</a>
       <a href="#conditions" data-nav="conditions" class="hide-s">Conditions</a>
       <a href="#contact" data-nav="contact" class="cta">Contact</a>
     </nav>
@@ -241,7 +269,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
   <section class="hero" aria-label="Tournoi NBA Gas’Paname, images livrées">
     <div class="wrap">
       <div class="hero-top">
-        <h1>NBA Gas’Paname · Juvisy-sur-Orge</h1>
+        <h2>NBA Gas’Paname · Juvisy-sur-Orge</h2>
         <span class="mono" id="h-sub"></span>
       </div>
     </div>
@@ -269,6 +297,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
   </section>
 
   <div class="wrap intro grid12">
+    <h1>Matis Rodrigues, photographe à Tours</h1>
     <p>Je couvre vos matchs, concerts et événements du début à la fin, et je vous livre une sélection retouchée, classée par heure.</p>
     <div class="acts"><a class="btn" href="#contact">Me proposer un événement</a><a class="btn ghost" href="#series">Voir les séries</a></div>
   </div>
@@ -277,7 +306,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
     <div class="wrap">
       <div class="sec-head grid12">
         <h2>Séries</h2>
-        <p>Huit événements couverts en 2026. Dates, horaires et réglages sont lus dans les fichiers.</p>
+        <p>Neuf séries réalisées en 2026. Dates, horaires et réglages sont lus dans les fichiers.</p>
       </div>
       <ul class="index" id="index"></ul>
     </div>
@@ -293,6 +322,25 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
     </div>
   </section>
 
+  <section class="block" id="apropos-sec">
+    <div class="wrap">
+      <div class="sec-head grid12">
+        <h2>À propos</h2>
+        <p>Photographe sport, spectacle et reportage basé à Tours, en Centre-Val de Loire.</p>
+      </div>
+      <div class="about grid12">
+        <figure class="ph" id="me"></figure>
+        <div class="tx">
+          <h3>Matis Rodrigues</h3>
+          <p>Je suis Matis Rodrigues, photographe à Tours. Je photographie des matchs de basket et de rugby, des spectacles, des manifestations et des événements, du premier échauffement au dernier salut.</p>
+          <p>Étudiant en BUT MMI (métiers du multimédia et de l'internet) et alternant en communication à l'école de production Maurice Leroux, je réalise aussi des reportages pour les réseaux sociaux d'écoles, de clubs et d'associations.</p>
+          <p>Je travaille sur boîtiers Sony (A7C II, A6700) avec des optiques lumineuses, pour suivre l'action en salle comme en extérieur. Je me déplace à Tours, Blois, en Centre-Val de Loire et à Paris selon l'événement.</p>
+          <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#contact">Me contacter</a><a class="btn ghost" href="https://www.instagram.com/matis.rds/" target="_blank" rel="noopener">Instagram @matis.rds</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="conditions-sec">
     <div class="wrap">
       <div class="sec-head grid12">
@@ -304,8 +352,8 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
         <div class="term"><span class="label">Délai</span><h3>Sous 48 h</h3><p>Galerie en ligne avec téléchargement. Quelques images le soir même pour vos réseaux si besoin.</p></div>
         <div class="term"><span class="label">Formats</span><h3>JPEG pleine définition + 4:5</h3><p>Une version haute définition pour la presse et l'impression, une version recadrée 4:5 pour Instagram.</p></div>
         <div class="term"><span class="label">Droits</span><h3>Usage communication inclus</h3><p>Site, réseaux sociaux et dossiers de presse de l'organisateur. Crédit : © Matis Rodrigues.</p></div>
-        <div class="term"><span class="label">Matériel</span><h3>Deux boîtiers, f/2 à f/2.8</h3><p class="mono" style="font-size:13px">Sony A7 III · Sony A6700<br>Samyang 35-150 mm f/2-2.8<br>Tamron 28-75 mm f/2.8<br>Sigma 18-50 mm f/2.8</p></div>
-        <div class="term"><span class="label">Sur place</span><h3>Sans flash, sans gêner</h3><p>Je respecte les zones et créneaux photo fixés par l'organisation. À l'Opéra Garnier, prise de vue jusqu'à ISO 32 000 sans éclairage d'appoint.</p></div>
+        <div class="term"><span class="label">Matériel</span><h3>Deux boîtiers, f/2 à f/2.8</h3><p class="mono" style="font-size:13px">Sony A7C II · Sony A6700<br>Samyang 35-150 mm f/2-2.8<br>Tamron 28-75 mm f/2.8<br>Sigma 18-50 mm f/2.8<br>Flash Godox TT350S</p></div>
+        <div class="term"><span class="label">Sur place</span><h3>Discret, sans gêner</h3><p>Je respecte les zones et créneaux photo fixés par l'organisation. Le flash ne sert que si elle l'autorise. À l'Opéra Garnier, prise de vue jusqu'à ISO 32 000 sans éclairage d'appoint.</p></div>
       </div>
       <div class="grid12" style="margin-top:28px;align-items:baseline">
         <span class="label" style="grid-column:1 / span 2">Référence</span>
@@ -320,7 +368,9 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
     <div class="c-left">
       <span class="label">Contact</span>
       <h1>Votre prochain événement</h1>
-      <p style="margin:0;max-width:40ch">Écrivez-moi avec la date, le lieu et ce dont vous avez besoin. Je réponds sous 48 h.</p>
+      <p style="margin:0;max-width:40ch">Match, concert, spectacle ou soirée : dites-moi quand et où, je vous réponds sous 48 h.</p>
+      <ul class="proof" id="proof"></ul>
+      <div class="strip" id="strip"></div>
       <div class="mail"><output id="mail">matis.rodrigues1@gmail.com</output><button class="btn" type="button" id="copy-mail">Copier l'adresse</button><span class="copied" id="copied-mail" role="status"></span></div>
       <div class="links">
         <a href="https://www.instagram.com/matis.rds/" target="_blank" rel="noopener"><span>Instagram</span><span class="mono">@matis.rds ↗</span></a>
@@ -333,58 +383,70 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
       </dl>
     </div>
     <form class="c-form" id="brief" novalidate>
-      <h2>Préparer votre message</h2>
-      <p>Remplissez les champs : le message se rédige en dessous. Copiez-le, puis envoyez-le à l'adresse ci-contre.</p>
+      <h2>Demande de couverture</h2>
+      <p>30 secondes à remplir. Votre demande m'arrive directement.</p>
+      <div class="field"><span class="flabel" id="who-l">Vous êtes</span>
+        <div class="chips" role="radiogroup" aria-labelledby="who-l">
+          <label><input type="radio" name="who" value="Salle" checked> Salle</label>
+          <label><input type="radio" name="who" value="Club"> Club</label>
+          <label><input type="radio" name="who" value="Association"> Association</label>
+          <label><input type="radio" name="who" value="Festival"> Festival</label>
+          <label><input type="radio" name="who" value="Média"> Média</label>
+          <label><input type="radio" name="who" value="Autre"> Autre</label>
+        </div></div>
+      <div class="field"><span class="flabel" id="type-l">Événement</span>
+        <div class="chips" role="radiogroup" aria-labelledby="type-l">
+          <label><input type="radio" name="type" value="Match" checked> Match</label>
+          <label><input type="radio" name="type" value="Concert"> Concert</label>
+          <label><input type="radio" name="type" value="Spectacle"> Spectacle</label>
+          <label><input type="radio" name="type" value="Gala / soirée"> Gala / soirée</label>
+          <label><input type="radio" name="type" value="Conférence"> Conférence</label>
+        </div></div>
       <div class="row2">
-        <div class="field"><label for="f-org">Structure</label><input id="f-org" placeholder="Salle, club, association" autocomplete="organization"></div>
-        <div class="field"><label for="f-name">Votre nom</label><input id="f-name" placeholder="Prénom Nom" autocomplete="name"></div>
+        <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date"></div>
+        <div class="field"><label for="f-place">Lieu</label><input id="f-place" name="lieu" placeholder="Ville ou salle"></div>
       </div>
-      <div class="row2">
-        <div class="field"><label for="f-event">Événement</label><input id="f-event" placeholder="Concert, match, gala…"></div>
-        <div class="field"><label for="f-date">Date</label><input id="f-date" type="date"></div>
-      </div>
-      <div class="row2">
-        <div class="field"><label for="f-place">Lieu</label><input id="f-place" placeholder="Ville ou salle"></div>
-        <div class="field"><label for="f-type">Type</label>
-          <select id="f-type"><option>Concert</option><option>Match</option><option>Spectacle</option><option>Conférence ou salon</option><option>Autre</option></select></div>
-      </div>
-      <div class="field"><label id="needs-l">Besoins</label>
+      <div class="field"><span class="flabel" id="needs-l">Besoins</span>
         <div class="chips" id="needs" role="group" aria-labelledby="needs-l">
-          <label><input type="checkbox" value="des photos pour vos réseaux le soir même"> Réseaux le soir même</label>
-          <label><input type="checkbox" value="une galerie complète sous 48 h"> Galerie complète</label>
-          <label><input type="checkbox" value="des portraits des artistes ou des joueurs"> Portraits</label>
-          <label><input type="checkbox" value="des images du public et de l'ambiance"> Public et ambiance</label>
-        </div>
+          <label><input type="checkbox" value="Réseaux le soir même"> Réseaux le soir même</label>
+          <label><input type="checkbox" value="Galerie complète sous 48 h"> Galerie complète</label>
+          <label><input type="checkbox" value="Portraits"> Portraits</label>
+          <label><input type="checkbox" value="Public et ambiance"> Public et ambiance</label>
+        </div></div>
+      <div class="row2">
+        <div class="field"><label for="f-name">Nom et structure</label><input id="f-name" name="nom" placeholder="Prénom Nom, structure" autocomplete="name" required></div>
+        <div class="field"><label for="f-contact">Email ou téléphone</label><input id="f-contact" name="contact" placeholder="Pour vous répondre" autocomplete="email" required></div>
       </div>
-      <pre class="msg" id="msg" aria-live="polite"></pre>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" id="copy-msg">Copier le message</button><span class="copied" id="copied-msg" role="status"></span></div>
+      <div class="field"><label for="f-msg">Message <span style="text-transform:none;letter-spacing:0">(facultatif)</span></label><textarea id="f-msg" name="message" rows="3" placeholder="Horaires, accréditation, contraintes sur place…"></textarea></div>
+      <div class="send"><button class="btn big" type="submit" id="send">Envoyer ma demande</button><a class="btn ghost" id="by-mail" href="#">Envoyer par mail</a></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </template>
 
 <script>
 const DATA = /*DATA*/null;
-DATA.series.opera.count = 114;
 const SERIES = [
-  {k:'mada',  title:'NBA Gas’Paname',     sub:'Tournoi de basket de la communauté malgache, organisé par Gas’Paname Sport à Juvisy-sur-Orge', note:'Action sous le panier, banc, public. Éclairage de gymnase, sans flash.', cover:42},
-  {k:'rugby', title:'Rugby, Blois',       sub:'Match de rugby amateur à Blois', note:'Mêlées, touches et visages, sous un ciel d’automne.', cover:15},
-  {k:'balade',title:'Balade, portraits',  sub:'Séance portrait en extérieur', note:'Portraits posés et spontanés, en lumière de fin d’après-midi.', cover:11},
+  {k:'mada',  title:'NBA Gas’Paname',     sub:'Tournoi de basket de la communauté malgache, organisé par Gas’Paname Sport à Juvisy-sur-Orge', note:'Action sous le panier, banc, public. Éclairage de gymnase, sans flash.'},
+  {k:'rugby', title:'Rugby, Vierzon – Blois', sub:'Match de rugby amateur', note:'Mêlées, touches et visages, sous un ciel d’automne.'},
+  {k:'balade',title:'Balade, portraits',  sub:'Séance portrait en extérieur', note:'Portraits posés et spontanés, en lumière de fin d’après-midi.'},
   {k:'manif', title:'Tours, 17 octobre',  sub:'Reportage de rue, manifestation', note:'Une journée dans le cortège, au plus près des fumigènes et des barricades.'},
   {k:'b3x3',  title:'Basket 3x3 Tours',   sub:'Tournoi en plein air', note:'Joueurs, stands et public d’un tournoi de rue.'},
   {k:'salers',title:'Salera',             sub:'Spectacle équestre et fauconnerie', note:'Chars, cavaliers et rapaces en vol devant la scène, sur deux dates de représentation.'},
   {k:'opera', title:'Opéra Garnier',      sub:'Visite et coulisses', note:'Grand foyer, salle et ateliers costumes, en lumière d’intérieur, jusqu’à ISO 32 000.'},
-  {k:'eml',   title:'Maurice Leroux',     sub:'Événement d’école, commande', note:'Reportage réalisé pour la communication de l’école et publié sur ses réseaux.'}
+  {k:'eml',   title:'Maurice Leroux',     sub:'Reportages pour une école de production, commande', note:'Ateliers, élèves et événements, photographiés pour la communication de l’école et publiés sur ses réseaux.'},
+  {k:'beauval',title:'Beauval',           sub:'Photo animalière au ZooParc de Beauval', note:'Animaux du parc, au téléobjectif, en lumière naturelle.'}
 ];
 const PUBS = [
-  {code:'DepA4wWCIka', date:'2026-10-18', k:'manif', what:'Manifestation du 17 octobre, Tours', n:20},
-  {code:'DeoluaaiGn_', date:'2026-10-18', k:'manif', what:'Manifestation du 17 octobre, portraits', n:14},
-  {code:'DdgYbTVDO6E', date:'2026-09-20', k:'b3x3', what:'Basket 3x3, Tours', n:20},
-  {code:'Dauoj_fDAul', date:'2026-07-13', k:'salers', what:'Salera, spectacle équestre', n:13},
-  {code:'DaVFe_7jFhA', date:'2026-07-03', k:'salers', what:'Salera, fauconnerie', n:8},
-  {code:'DZqVD06DHYe', date:'2026-06-16', k:'opera', what:'Opéra Garnier, noir et blanc', n:12},
-  {code:'DZj98gkjMFr', date:'2026-06-14', k:'opera', what:'Opéra Garnier, dorures', n:14}
+  {code:'DepA4wWCIka', cov:'media/manif/matis-rodrigues-manifestation-tours-026.webp', date:'2026-10-18', k:'manif', what:'Manifestation du 17 octobre, Tours', n:20},
+  {code:'DeoluaaiGn_', cov:'media/manif/matis-rodrigues-manifestation-tours-051.webp', date:'2026-10-18', k:'manif', what:'Manifestation du 17 octobre, portraits', n:14},
+  {code:'DdgYbTVDO6E', cov:'media/b3x3/matis-rodrigues-basket-3x3-tours-006.webp', date:'2026-09-20', k:'b3x3', what:'Basket 3x3, Tours', n:20},
+  {code:'Dauoj_fDAul', cov:'media/salers/matis-rodrigues-spectacle-salera-026.webp', date:'2026-07-13', k:'salers', what:'Salera, spectacle équestre', n:13},
+  {code:'DaVFe_7jFhA', cov:'media/salers/matis-rodrigues-spectacle-salera-007.webp', date:'2026-07-03', k:'salers', what:'Salera, fauconnerie', n:8},
+  {code:'DZqVD06DHYe', cov:'media/opera/matis-rodrigues-opera-garnier-022.webp', date:'2026-06-16', k:'opera', what:'Opéra Garnier, noir et blanc', n:12},
+  {code:'DZj98gkjMFr', cov:'media/opera/matis-rodrigues-opera-garnier-013.webp', date:'2026-06-14', k:'opera', what:'Opéra Garnier, dorures', n:14}
 ];
-const coverOf=k=>{const it=DATA.series[k].items,c=BYK[k].cover;return c!=null?c:Math.max(0,it.findIndex(i=>i.ig));};
+const coverOf=k=>{const it=DATA.series[k].items,c=DATA.series[k].cover!=null?DATA.series[k].cover:BYK[k].cover;return c!=null?c:Math.max(0,it.findIndex(i=>i.ig));};
 const markLoaded=root=>root.querySelectorAll('img').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ld');});
 for(const ev of ['load','error'])document.addEventListener(ev,e=>{if(e.target.tagName==='IMG')e.target.classList.add('ld');},true);
 const BYK = Object.fromEntries(SERIES.map(s=>[s.k,s]));
@@ -397,14 +459,15 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const igUrl=c=>'https://www.instagram.com/p/'+c+'/';
 const gearName=g=>{const [c,l]=g.split('|');const cam={'ILCE-7M3':'Sony A7 III','ILCE-6700':'Sony A6700','ILCE-7CM2':'Sony A7C II'}[c]||c;
   const lens=(l||'').replace('SAMYANG AF 35-150mm F2-2.8','Samyang 35-150 mm f/2-2.8').replace('E 28-75mm F2.8 A063','Tamron 28-75 mm f/2.8').replace(/18-50mm F2\.8 DC DN.*$/,'Sigma 18-50 mm f/2.8').replace('RF-S18-150mm F3.5-6.3 IS STM','Canon RF-S 18-150 mm');return [cam,lens];};
-function dateSpan(s){if(fmtDate(s.start)===fmtDate(s.end))return fmtDate(s.start);return new Date(s.start).toLocaleDateString('fr-FR',{timeZone:TZ,day:'numeric'})+' et '+fmtDateLong(s.end);}
-function hourSpan(s){if(fmtDate(s.start)!==fmtDate(s.end))return '2 représentations';return fmtTime(s.start)+' → '+fmtTime(s.end);}
+const daysOf=s=>new Set(s.items.map(i=>fmtDate(i.t))).size;
+function dateSpan(s){if(fmtDate(s.start)===fmtDate(s.end))return fmtDate(s.start);if(daysOf(s)>2){const a=new Date(s.start),b=new Date(s.end),o={timeZone:TZ,month:'long'};return a.getMonth()===b.getMonth()?a.toLocaleDateString('fr-FR',{timeZone:TZ,month:'long',year:'numeric'}):a.toLocaleDateString('fr-FR',o)+' à '+b.toLocaleDateString('fr-FR',{timeZone:TZ,month:'long',year:'numeric'});}return new Date(s.start).toLocaleDateString('fr-FR',{timeZone:TZ,day:'numeric'})+' et '+fmtDateLong(s.end);}
+function hourSpan(s){const n=daysOf(s);if(n>2)return n+' journées';if(n===2)return '2 représentations';return fmtTime(s.start)+' → '+fmtTime(s.end);}
 const sorted=SERIES.slice().sort((a,b)=>DATA.series[b.k].start-DATA.series[a.k].start);
 
 /* ---------------- routeur + rideau ---------------- */
 const view=document.getElementById('view');
 let current=null, teardown=null;
-function routeOf(h){h=(h||'').replace('#','');if(BYK[h])return {v:'serie',k:h};if(h==='contact')return {v:'contact'};return {v:'home',anchor:(h==='series'||h==='conditions')?h:null};}
+function routeOf(h){h=(h||'').replace('#','');if(BYK[h])return {v:'serie',k:h};if(h==='contact')return {v:'contact'};return {v:'home',anchor:(h==='series'||h==='conditions'||h==='apropos')?h:null};}
 function setNav(r){document.querySelectorAll('[data-nav]').forEach(a=>a.setAttribute('aria-current',String((r.v==='contact'&&a.dataset.nav==='contact')||(r.v==='home'&&r.anchor===a.dataset.nav))));}
 function scrollToAnchor(a,smooth){const el=document.getElementById(a+'-sec');if(!el)return;const y=el.getBoundingClientRect().top+scrollY-document.querySelector('.top').offsetHeight;window.scrollTo({top:y,behavior:smooth&&!reduce?'smooth':'instant'});}
 function render(r){
@@ -416,6 +479,7 @@ function render(r){
   else renderSerie(r.k);
   if(r.anchor)requestAnimationFrame(()=>scrollToAnchor(r.anchor,false)); else window.scrollTo({top:0,behavior:'instant'});
   markLoaded(view);
+  document.title=r.v==='serie'?BYK[r.k].title+' · Matis Rodrigues, photographe à Tours':r.v==='contact'?'Contact · Matis Rodrigues, photographe à Tours':'Matis Rodrigues · Photographe à Tours, sport, spectacle et reportage';
   current=r;
 }
 function go(){
@@ -438,16 +502,17 @@ function initHome(){
   // index
   const ul=document.getElementById('index');
   sorted.forEach(s=>{const d=DATA.series[s.k];const li=document.createElement('li');
-    const c=d.items[coverOf(s.k)];
-    li.innerHTML=`<a href="#${s.k}"><span class="cov"><img src="${c.src}" alt="${s.title}" loading="lazy" style="object-position:${s.pos||'50% 50%'}"></span><span class="m mono"><span>${dateSpan(d)}</span><span>${d.count} images</span></span><span class="t">${s.title}</span><span class="s">${s.sub.split(',')[0]}</span></a>`;
+    const c=d.coverSrc?{src:d.coverSrc}:d.items[coverOf(s.k)];
+    li.innerHTML=`<a href="#${s.k}"><span class="cov"><img src="${c.src}" alt="${s.title} : ${s.sub.split(',')[0].toLowerCase()}, photo de Matis Rodrigues" loading="lazy" style="object-position:${s.pos||'50% 50%'}"></span><span class="m mono"><span>${dateSpan(d)}</span><span>${d.count} images</span></span><span class="t">${s.title}</span><span class="s">${s.sub.split(',')[0]}</span></a>`;
     ul.appendChild(li);});
+  document.getElementById('me').innerHTML=(DATA.me||[]).map((m,i)=>`<img src="${m.src}" width="${m.w}" height="${m.h}" loading="lazy" alt="${i?'Matis Rodrigues, photographe, assis dans un parc':'Matis Rodrigues, photographe à Tours, portrait'}">`).join('');
   // publications
-  document.getElementById('pubs').innerHTML=PUBS.map(p=>{const it=DATA.series[p.k].items;const th=it.find(i=>i.ig&&i.ig.code===p.code)||it[1]||it[0];
-    return `<li><a href="${igUrl(p.code)}" target="_blank" rel="noopener"><span class="th"><img src="${th.src}" alt="" loading="lazy"></span><span class="mono d">${new Date(p.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'})} · ${p.n} images</span><span class="w">${p.what} ↗</span></a></li>`;}).join('');
+  document.getElementById('pubs').innerHTML=PUBS.map(p=>{const it=DATA.series[p.k].items;const th=it.find(i=>i.src===p.cov)||it.find(i=>i.ig&&i.ig.code===p.code)||it[0];
+    return `<li><a href="${igUrl(p.code)}" target="_blank" rel="noopener"><span class="th"><img src="${th.src}" alt="${p.what}, photo de Matis Rodrigues publiée sur Instagram" loading="lazy"></span><span class="mono d">${new Date(p.date+'T12:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'})} · ${p.n} images</span><span class="w">${p.what} ↗</span></a></li>`;}).join('');
   document.getElementById('t-sel').textContent='Pour le tournoi NBA Gas’Paname : '+n+' images retouchées entre '+fmtTime(t0)+' et '+fmtTime(t1)+', classées par heure. Pas de doublons ni d’images floues à trier.';
   // pellicule
   const track=document.getElementById('track'), reel=document.getElementById('reel');
-  track.innerHTML=H.map((h,i)=>`<figure data-i="${i}"><img src="${h.src}" width="${h.w}" height="${h.h}" alt="NBA Gas’Paname, ${fmtTime(h.t)}" loading="${i<6?'eager':'lazy'}" decoding="async"></figure>`).join('');
+  track.innerHTML=H.map((h,i)=>`<figure data-i="${i}"><img src="${h.src}" width="${h.w}" height="${h.h}" alt="Basket NBA Gas’Paname à Juvisy-sur-Orge, ${fmtTime(h.t)}, photo de Matis Rodrigues" loading="${i<6?'eager':'lazy'}" decoding="async"></figure>`).join('');
   const figs=[...track.children];
   // timeline
   const bar=document.getElementById('bar'),head=document.getElementById('head');
@@ -493,7 +558,7 @@ function initHome(){
 function renderSerie(k){
   const s=BYK[k],d=DATA.series[k];const gear=d.gear.map(gearName);
   const nx=sorted[(sorted.findIndex(x=>x.k===k)+1)%sorted.length];
-  const posted=d.items.filter(i=>i.ig).length;const ci=coverOf(k),cv=d.items[ci];
+  const posted=d.items.filter(i=>i.ig).length;const ci=coverOf(k),cv=d.coverSrc?{...d.items[ci],src:d.coverSrc,w:d.coverW,h:d.coverH}:d.items[ci];
   const wrap=document.createElement('div');wrap.className='wrap';
   wrap.innerHTML=`
    <div class="s-head grid12">
@@ -503,15 +568,15 @@ function renderSerie(k){
      <dl class="facts">
        <dt>Date</dt><dd>${dateSpan(d)}</dd>
        <dt>Horaires</dt><dd>${hourSpan(d)}</dd>
-       <dt>Livrées</dt><dd>${d.count} images</dd>
+       <dt>Images</dt><dd>${d.count} dans la sélection</dd>
        <dt>Boîtier</dt><dd>${[...new Set(gear.map(g=>g[0]))].join(', ')}</dd>
        <dt>Optique</dt><dd>${[...new Set(gear.map(g=>g[1]))].join(', ')}</dd>
        <dt>ISO</dt><dd>${nf(d.isoMin)} à ${nf(d.isoMax)}</dd>
-       <dt>Ici</dt><dd>${d.items.length} images dans l'ordre de prise de vue${posted?', dont '+posted+' publiées sur Instagram':''}</dd>
+       ${posted?`<dt>Instagram</dt><dd>${posted} images publiées sur @matis.rds</dd>`:''}
      </dl>
-     <figure class="cover" data-i="${ci}"><img src="${cv.src}" width="${cv.w}" height="${cv.h}" alt="${s.title}, ${fmtTime(cv.t)}"></figure>
+     <figure class="cover" data-i="${ci}"><img src="${cv.src}" width="${cv.w}" height="${cv.h}" alt="${s.title}, ${s.sub.split(',')[0].toLowerCase()}, photo de Matis Rodrigues, photographe à Tours"></figure>
    </div>
-   <div class="gallery">${d.items.map((it,i)=>{if(i===ci)return '';const ar=(it.w/it.h).toFixed(3);return `<figure data-i="${i}" style="flex:${ar} 1 calc(var(--rh) * ${ar})"><img src="${it.src}" width="${it.w}" height="${it.h}" alt="${s.title}, ${fmtTime(it.t)}" loading="${i<5?'eager':'lazy'}"><figcaption class="mono"><span>${fmtTime(it.t)}</span>${it.ig?'<span class="ig">publiée</span>':''}</figcaption></figure>`;}).join('')}<i class="fill"></i></div>
+   <div class="gallery">${d.items.map((it,i)=>{if(i===ci)return '';const ar=(it.w/it.h).toFixed(3);return `<figure data-i="${i}" style="flex:${ar} 1 calc(var(--rh) * ${ar})"><img src="${it.src}" width="${it.w}" height="${it.h}" alt="${s.title}, ${fmtTime(it.t)}, photo de Matis Rodrigues" loading="${i<5?'eager':'lazy'}"><figcaption class="mono"><span>${fmtTime(it.t)}</span>${it.ig?'<span class="ig">publiée</span>':''}</figcaption></figure>`;}).join('')}<i class="fill"></i></div>
    <a class="next" href="#${nx.k}"><span class="label">Série suivante</span><b>${nx.title} →</b></a>`;
   view.replaceChildren(wrap);
   wrap.addEventListener('click',e=>{const f=e.target.closest('figure[data-i]');if(f)openLB(d.items,s.title,+f.dataset.i);});
@@ -520,7 +585,7 @@ function openLB(items,title,i){
   const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Image en grand');
   lb.innerHTML=`<div class="bar-l"><span class="mono" id="lb-c"></span><button class="btn-b" type="button" id="lb-x">Fermer</button></div><img id="lb-i" alt=""><div class="bar-l"><button class="btn-b" type="button" id="lb-p">← Précédente</button><span class="mono" id="lb-m"></span><button class="btn-b" type="button" id="lb-n">Suivante →</button></div>`;
   document.body.appendChild(lb);document.body.style.overflow='hidden';
-  const show=j=>{i=(j+items.length)%items.length;const it=items[i];const im=lb.querySelector('#lb-i');im.classList.remove('ld');im.onload=()=>im.classList.add('ld');im.src=it.src;if(im.complete)im.classList.add('ld');new Image().src=items[(i+1)%items.length].src;im.alt=title+', '+fmtTime(it.t);
+  const show=j=>{i=(j+items.length)%items.length;const it=items[i];const im=lb.querySelector('#lb-i');im.classList.remove('ld');im.onload=()=>im.classList.add('ld');im.src=it.src;if(im.complete)im.classList.add('ld');new Image().src=items[(i+1)%items.length].src;im.alt=title+', '+fmtTime(it.t)+', photo de Matis Rodrigues';
     lb.querySelector('#lb-c').textContent=title+' · '+String(i+1).padStart(2,'0')+' / '+items.length+(it.ig?' · publiée sur Instagram':'');
     lb.querySelector('#lb-m').textContent=fmtTime(it.t,true)+' · ISO '+it.iso+' · '+it.ss+' · f/'+it.f+' · '+it.fl+' mm';};
   const close=()=>{lb.remove();document.body.style.overflow='';removeEventListener('keydown',key);};
@@ -533,19 +598,32 @@ function openLB(items,title,i){
 /* ---------------- contact ---------------- */
 function copy(text,out){const done=m=>{out.textContent=m;setTimeout(()=>out.textContent='',2600);};
   try{navigator.clipboard.writeText(text).then(()=>done('Copié.'),()=>done('Sélectionnez le texte et copiez-le.'));}catch(e){done('Sélectionnez le texte et copiez-le.');}}
+const W3F_KEY=''; // clé Web3Forms : si vide, la demande part par mail
 function initContact(){
-  const $=id=>document.getElementById(id);
-  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  const v=(id,ph)=>{const x=$(id).value.trim();return x?esc(x):`<span class="ph">${ph}</span>`;};
-  const upd=()=>{
-    const date=$('f-date').value?new Date($('f-date').value+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'<span class="ph">[date]</span>';
-    const needs=[...document.querySelectorAll('#needs input:checked')].map(x=>x.value);
-    const list=needs.length?(needs.length===1?needs[0]:needs.slice(0,-1).join(', ')+' et '+needs.at(-1)):'<span class="ph">[vos besoins]</span>';
-    $('msg').innerHTML=`Objet : ${$('f-type').value} · ${v('f-event','[événement]')} · ${v('f-place','[lieu]')}\n\nBonjour Matis,\n\n${v('f-org','[structure]')} organise ${v('f-event','[événement]')} le ${date} à ${v('f-place','[lieu]')}.\nNous aurions besoin de ${list}.\n\nÊtes-vous disponible ?\n\n${v('f-name','[votre nom]')}`;
-  };
-  $('brief').addEventListener('input',upd);$('brief').addEventListener('change',upd);$('brief').addEventListener('submit',e=>e.preventDefault());upd();
-  $('copy-mail').onclick=()=>copy('matis.rodrigues1@gmail.com',$('copied-mail'));
-  $('copy-msg').onclick=()=>copy($('msg').textContent,$('copied-msg'));
+  const $=id=>document.getElementById(id),MAIL='matis.rodrigues1@gmail.com';
+  const tot=Object.values(DATA.series).reduce((a,x)=>a+x.count,0);
+  $('proof').innerHTML=`<li><b>48 h</b><span>Réponse</span></li><li><b>48 h</b><span>Photos livrées</span></li><li><b>${tot}</b><span>Images en 2026</span></li>`;
+  const pick=[['mada',DATA.series.mada.items[1]],['rugby',{src:DATA.series.rugby.coverSrc||DATA.series.rugby.items[0].src}],['salers',DATA.series.salers.items[DATA.series.salers.cover||0]]];
+  $('strip').innerHTML=pick.map(([k,it])=>`<a href="#${k}"><img src="${it.src}" alt="${BYK[k].title}, photo de Matis Rodrigues" loading="lazy"></a>`).join('');
+  const f=$('brief');
+  const val=()=>{const g=n=>(f.querySelector('input[name='+n+']:checked')||{}).value||'';
+    const d=$('f-date').value?new Date($('f-date').value+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'date à définir';
+    const needs=[...f.querySelectorAll('#needs input:checked')].map(x=>x.value);
+    return {qui:g('who'),type:g('type'),date:d,lieu:$('f-place').value.trim()||'lieu à définir',besoins:needs.join(', ')||'à préciser',nom:$('f-name').value.trim(),contact:$('f-contact').value.trim(),message:$('f-msg').value.trim()};};
+  const subject=v=>'Demande photo · '+v.type+' · '+v.date+' · '+v.lieu;
+  const body=v=>`Bonjour Matis,\n\nÉvénement : ${v.type}\nDate : ${v.date}\nLieu : ${v.lieu}\nStructure : ${v.qui}\nBesoins : ${v.besoins}\n${v.message?'\n'+v.message+'\n':''}\n${v.nom}\n${v.contact}`;
+  const mailto=v=>'mailto:'+MAIL+'?subject='+encodeURIComponent(subject(v))+'&body='+encodeURIComponent(body(v));
+  const check=()=>{let ok=true;for(const id of ['f-name','f-contact']){const el=$(id),bad=!el.value.trim();el.closest('.field').classList.toggle('err',bad);el.setAttribute('aria-invalid',bad);if(bad&&ok){el.focus();ok=false;}}if(!ok)$('status').textContent='Indiquez votre nom et un moyen de vous répondre.';return ok;};
+  $('by-mail').addEventListener('click',e=>{$('by-mail').href=mailto(val());});
+  f.addEventListener('submit',async e=>{e.preventDefault();if(!check())return;const v=val(),st=$('status'),bt=$('send');
+    if(!W3F_KEY){location.href=mailto(v);st.textContent='Votre messagerie s\'ouvre avec la demande prête. Sinon, écrivez à '+MAIL+'.';return;}
+    bt.disabled=true;st.textContent='Envoi…';
+    try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:subject(v),from_name:v.nom,replyto:v.contact.includes('@')?v.contact:undefined,message:body(v)})});
+      const j=await r.json();if(!j.success)throw 0;f.reset();st.textContent='Merci, c\'est envoyé. Je vous réponds sous 48 h.';}
+    catch(_){st.innerHTML='L\'envoi n\'a pas fonctionné. <a href="'+mailto(v)+'">Envoyer par mail</a> ou écrivez à '+MAIL+'.';}
+    finally{bt.disabled=false;}});
+  f.addEventListener('input',e=>{const fl=e.target.closest('.field.err');if(fl&&e.target.value.trim()){fl.classList.remove('err');$('status').textContent='';}});
+  $('copy-mail').onclick=()=>copy(MAIL,$('copied-mail'));
 }
 
 render(routeOf(location.hash));
