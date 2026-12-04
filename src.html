@@ -277,7 +277,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
     <div class="wrap">
       <div class="sec-head grid12">
         <h2>Séries</h2>
-        <p>Six événements couverts en 2026. Dates, horaires et réglages sont lus dans les fichiers.</p>
+        <p>Huit événements couverts en 2026. Dates, horaires et réglages sont lus dans les fichiers.</p>
       </div>
       <ul class="index" id="index"></ul>
     </div>
@@ -366,7 +366,9 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
 const DATA = /*DATA*/null;
 DATA.series.opera.count = 114;
 const SERIES = [
-  {k:'mada',  title:'NBA Gas’Paname',     sub:'Tournoi de basket de la communauté malgache, organisé par Gas’Paname Sport à Juvisy-sur-Orge', note:'Action sous le panier, banc, public. Éclairage de gymnase, sans flash.'},
+  {k:'mada',  title:'NBA Gas’Paname',     sub:'Tournoi de basket de la communauté malgache, organisé par Gas’Paname Sport à Juvisy-sur-Orge', note:'Action sous le panier, banc, public. Éclairage de gymnase, sans flash.', cover:42},
+  {k:'rugby', title:'Rugby, Blois',       sub:'Match de rugby amateur à Blois', note:'Mêlées, touches et visages, sous un ciel d’automne.', cover:15},
+  {k:'balade',title:'Balade, portraits',  sub:'Séance portrait en extérieur', note:'Portraits posés et spontanés, en lumière de fin d’après-midi.', cover:11},
   {k:'manif', title:'Tours, 17 octobre',  sub:'Reportage de rue, manifestation', note:'Une journée dans le cortège, au plus près des fumigènes et des barricades.'},
   {k:'b3x3',  title:'Basket 3x3 Tours',   sub:'Tournoi en plein air', note:'Joueurs, stands et public d’un tournoi de rue.'},
   {k:'salers',title:'Salera',             sub:'Spectacle équestre et fauconnerie', note:'Chars, cavaliers et rapaces en vol devant la scène, sur deux dates de représentation.'},
@@ -393,7 +395,7 @@ const fmtDateLong=t=>new Date(t).toLocaleDateString('fr-FR',{timeZone:TZ,day:'nu
 const nf=n=>n.toLocaleString('fr-FR');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const igUrl=c=>'https://www.instagram.com/p/'+c+'/';
-const gearName=g=>{const [c,l]=g.split('|');const cam={'ILCE-7M3':'Sony A7 III','ILCE-6700':'Sony A6700'}[c]||c;
+const gearName=g=>{const [c,l]=g.split('|');const cam={'ILCE-7M3':'Sony A7 III','ILCE-6700':'Sony A6700','ILCE-7CM2':'Sony A7C II'}[c]||c;
   const lens=(l||'').replace('SAMYANG AF 35-150mm F2-2.8','Samyang 35-150 mm f/2-2.8').replace('E 28-75mm F2.8 A063','Tamron 28-75 mm f/2.8').replace(/18-50mm F2\.8 DC DN.*$/,'Sigma 18-50 mm f/2.8').replace('RF-S18-150mm F3.5-6.3 IS STM','Canon RF-S 18-150 mm');return [cam,lens];};
 function dateSpan(s){if(fmtDate(s.start)===fmtDate(s.end))return fmtDate(s.start);return new Date(s.start).toLocaleDateString('fr-FR',{timeZone:TZ,day:'numeric'})+' et '+fmtDateLong(s.end);}
 function hourSpan(s){if(fmtDate(s.start)!==fmtDate(s.end))return '2 représentations';return fmtTime(s.start)+' → '+fmtTime(s.end);}
